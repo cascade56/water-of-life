@@ -1,0 +1,399 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500&family=MedievalSharp&family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Pirata+One&family=Almendra:wght@400;700&family=Uncial+Antiqua&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background: #0a0f1a;
+  color: white;
+}
+
+body {
+  font-family: 'Crimson Text', serif;
+}
+
+/* Ensure mobile-only viewing */
+@media (min-width: 768px) {
+  .desktop-warning {
+    display: flex !important;
+  }
+  .mobile-content {
+    display: none !important;
+  }
+}
+
+/* Portrait mode enforcement */
+@media (orientation: landscape) {
+  .landscape-warning {
+    display: flex !important;
+  }
+  .portrait-content {
+    display: none !important;
+  }
+}
+
+/* Fancy golden text for topic bar */
+.topic-bar-text {
+  /* Base Font Properties */
+  font-family: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+  font-size: clamp(1.82rem, 5.46vw, 2.73rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  line-height: 1;
+
+  /* Golden Gradient Color */
+  background: linear-gradient(
+    to bottom,
+    #f4e4b0 0%,
+    #d4af37 25%,
+    #c9a045 45%,
+    #b8902e 55%,
+    #a67c1b 75%,
+    #8b6914 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  /* 3D Bevel Effect - Multiple Text Shadows */
+  text-shadow:
+    /* Top highlight */
+    0 1px 0 #f9f3d6,
+    0 2px 0 #f4e8b8,
+    0 3px 0 #edd89a,
+
+    /* Mid-tone layers */
+    0 4px 0 #d9bc6f,
+    0 5px 0 #c9a858,
+    0 6px 0 #b89542,
+
+    /* Shadow depth */
+    0 7px 0 #9d7b2d,
+    0 8px 0 #8b6920,
+    0 9px 0 #785a18,
+
+    /* Dark shadow edge */
+    0 10px 0 #654a12,
+    0 11px 0 #553d0f,
+    0 12px 0 #453109,
+
+    /* Soft ambient shadow */
+    0 13px 15px rgba(0, 0, 0, 0.6),
+    0 18px 25px rgba(0, 0, 0, 0.4),
+    0 25px 35px rgba(0, 0, 0, 0.2);
+
+  /* Additional Effects */
+  filter:
+    drop-shadow(0 0 15px rgba(212, 175, 55, 0.3))
+    drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+
+  /* Prevent text selection artifacts */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  /* Display */
+  display: inline-block;
+  position: relative;
+}
+
+/* Responsive adjustments for topic bar text */
+@media (max-width: 768px) {
+  .topic-bar-text {
+    font-size: clamp(1.5925rem, 4.55vw, 2.275rem);
+    letter-spacing: 0.12em;
+    text-shadow:
+      0 1px 0 #f9f3d6,
+      0 2px 0 #f4e8b8,
+      0 3px 0 #d9bc6f,
+      0 4px 0 #c9a858,
+      0 5px 0 #9d7b2d,
+      0 6px 0 #785a18,
+      0 7px 10px rgba(0, 0, 0, 0.5),
+      0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ============================================
+   Blog Regular Text - Embossed Letterpress Effect
+   Matching example_of_regular_text.png
+   ============================================ */
+.blog-text,
+.blog-text p,
+.blog-text span {
+  /* Font Properties */
+  font-family: 'Crimson Text', 'Garamond', 'Times New Roman', serif !important;
+  font-size: clamp(1.125rem, 2.5vw, 1.25rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  letter-spacing: 0.015em !important;
+
+  /* Dark brown/black base color for readability */
+  color: #2a2119 !important;
+
+  /* Subtle embossed letterpress effect - creates raised appearance */
+  text-shadow:
+    /* Top-left highlight - creates the "raised" letterpress look */
+    -0.5px -0.5px 0 rgba(255, 252, 245, 0.8),
+    -0.3px -0.3px 0 rgba(255, 250, 240, 0.6),
+
+    /* Bottom-right shadow - adds depth */
+    0.5px 0.5px 0 rgba(80, 60, 40, 0.25),
+    0.3px 0.3px 0 rgba(100, 75, 50, 0.2),
+
+    /* Very subtle ambient shadow for depth */
+    1px 1px 1.5px rgba(60, 45, 30, 0.15),
+
+    /* Extremely subtle warm glow */
+    0 0 2px rgba(200, 180, 150, 0.08) !important;
+
+  /* Smooth rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Bold text within blog content */
+.blog-text strong,
+.blog-text b {
+  font-weight: 600 !important;
+  color: #1f1711 !important;
+
+  /* Slightly more pronounced emboss for bold */
+  text-shadow:
+    -0.5px -0.5px 0 rgba(255, 252, 245, 0.9),
+    0.5px 0.5px 0 rgba(80, 60, 40, 0.3),
+    1px 1px 2px rgba(60, 45, 30, 0.2) !important;
+}
+
+/* Italic text within blog content */
+.blog-text em,
+.blog-text i {
+  font-style: italic !important;
+  font-weight: 300 !important;
+  color: #2a2119 !important;
+
+  /* Keep same emboss effect */
+  text-shadow:
+    -0.5px -0.5px 0 rgba(255, 252, 245, 0.8),
+    0.5px 0.5px 0 rgba(80, 60, 40, 0.25),
+    1px 1px 1.5px rgba(60, 45, 30, 0.15) !important;
+}
+
+/* Paragraph spacing */
+.blog-text p {
+  margin-bottom: 1.25rem;
+}
+
+/* Blockquote styling */
+.blog-text blockquote {
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-size: 1.125rem !important;
+  color: #33261d !important;
+  margin: 1.5rem 1.5rem !important;
+  padding: 1rem 1.5rem !important;
+  border-left: 3px solid currentColor !important;
+  text-align: center !important;
+
+  /* Enhanced emboss for quotes */
+  text-shadow:
+    -0.5px -0.5px 0 rgba(255, 252, 245, 0.9),
+    0.5px 0.5px 0 rgba(80, 60, 40, 0.3),
+    1px 1px 2px rgba(60, 45, 30, 0.2) !important;
+}
+
+/* Hyperlink styling */
+.blog-text a {
+  color: #4a6fa5 !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(74, 111, 165, 0.3) !important;
+  transition: all 0.2s ease !important;
+
+  /* Emboss effect for links */
+  text-shadow:
+    -0.3px -0.3px 0 rgba(255, 252, 245, 0.7),
+    0.3px 0.3px 0 rgba(74, 111, 165, 0.2) !important;
+}
+
+.blog-text a:hover {
+  color: #3a5785 !important;
+  border-bottom-color: rgba(58, 87, 133, 0.6) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .blog-text,
+  .blog-text p,
+  .blog-text span {
+    font-size: clamp(1rem, 2.2vw, 1.125rem) !important;
+    line-height: 1.7 !important;
+  }
+
+  .blog-text blockquote {
+    font-size: 1.0625rem !important;
+    margin: 1.25rem 1rem !important;
+    padding: 0.875rem 1.25rem !important;
+  }
+}
+
+/* ============================================
+   STYLE 1: Engraved/Embossed Gold
+   ============================================ */
+.subtitle-engraved {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(2.915rem, 7.774vw, 3.887rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+
+  color: #d4af37;
+
+  text-shadow:
+    /* 0.1px black stroke */
+    -0.1px -0.1px 0 #000,
+    0.1px -0.1px 0 #000,
+    -0.1px 0.1px 0 #000,
+    0.1px 0.1px 0 #000,
+    /* Emboss effect */
+    -1px -1px 0px rgba(255, 248, 220, 0.8),
+    1px 1px 1px rgba(120, 90, 40, 0.6),
+    0px 0px 2px rgba(180, 150, 100, 0.3),
+    /* Golden glow */
+    0px 0px 15px rgba(212, 175, 55, 0.6),
+    0px 0px 30px rgba(212, 175, 55, 0.4),
+    0px 0px 45px rgba(212, 175, 55, 0.2);
+}
+
+/* ============================================
+   STYLE 2: Beveled Gradient
+   ============================================ */
+.subtitle-beveled {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(2.915rem, 7.774vw, 3.887rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+
+  background: linear-gradient(
+    180deg,
+    #f4e4b0 0%,
+    #d4af37 20%,
+    #b8902e 50%,
+    #d4af37 80%,
+    #f4e4b0 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  filter: drop-shadow(-1px -1px 0px rgba(255, 250, 230, 0.7))
+          drop-shadow(1px 1px 1px rgba(100, 70, 30, 0.5))
+          drop-shadow(-0.1px -0.1px 0 #000)
+          drop-shadow(0.1px -0.1px 0 #000)
+          drop-shadow(-0.1px 0.1px 0 #000)
+          drop-shadow(0.1px 0.1px 0 #000)
+          drop-shadow(0 0 15px rgba(212, 175, 55, 0.6))
+          drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+}
+
+/* ============================================
+   STYLE 3: Classic Embossed (closest match)
+   ============================================ */
+.subtitle-classic {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(2.915rem, 7.774vw, 3.887rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: center;
+  position: relative;
+
+  color: #d4af37;
+
+  text-shadow:
+    /* 0.1px black stroke */
+    -0.1px -0.1px 0 #000,
+    0.1px -0.1px 0 #000,
+    -0.1px 0.1px 0 #000,
+    0.1px 0.1px 0 #000,
+    /* Emboss highlights */
+    -2px -2px 0 #e8dcc0,
+    -2px 0 0 #ddd0b0,
+    0 -2px 0 #d8c8a0,
+    /* Emboss shadows */
+    2px 2px 0 #8a7040,
+    2px 0 0 #9a8050,
+    0 2px 0 #907848,
+    3px 3px 3px rgba(80, 60, 30, 0.3),
+    /* Golden glow */
+    0 0 15px rgba(212, 175, 55, 0.6),
+    0 0 30px rgba(212, 175, 55, 0.4),
+    0 0 45px rgba(212, 175, 55, 0.2);
+}
+
+/* ============================================
+   STYLE 4: Softer, more subtle emboss
+   ============================================ */
+.subtitle-soft {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-size: clamp(2.915rem, 7.774vw, 3.887rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+
+  color: #d4af37;
+
+  text-shadow:
+    /* 0.1px black stroke */
+    -0.1px -0.1px 0 #000,
+    0.1px -0.1px 0 #000,
+    -0.1px 0.1px 0 #000,
+    0.1px 0.1px 0 #000,
+    /* Soft emboss */
+    -1px -1px 1px rgba(255, 250, 235, 0.6),
+    1px 1px 1px rgba(100, 80, 40, 0.4),
+    /* Golden glow */
+    0 0 15px rgba(212, 175, 55, 0.6),
+    0 0 30px rgba(212, 175, 55, 0.4),
+    0 0 45px rgba(212, 175, 55, 0.2);
+}
+
+/* ============================================
+   STYLE 5: Roman Caps (Cinzel)
+   ============================================ */
+.subtitle-roman {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: clamp(2.429rem, 6.802vw, 3.401rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: center;
+
+  color: #d4af37;
+
+  text-shadow:
+    /* 0.1px black stroke */
+    -0.1px -0.1px 0 #000,
+    0.1px -0.1px 0 #000,
+    -0.1px 0.1px 0 #000,
+    0.1px 0.1px 0 #000,
+    /* Emboss effect */
+    -2px -2px 0 #e0d4b8,
+    2px 2px 2px #786030,
+    3px 3px 4px rgba(80, 60, 30, 0.3),
+    /* Golden glow */
+    0 0 15px rgba(212, 175, 55, 0.6),
+    0 0 30px rgba(212, 175, 55, 0.4),
+    0 0 45px rgba(212, 175, 55, 0.2);
+}
